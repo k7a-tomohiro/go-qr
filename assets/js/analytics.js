@@ -8,7 +8,7 @@
  */
 (function(){
 'use strict';
-const GA_MEASUREMENT_ID = 'G-MHMS6TJHH9';
+const GA_MEASUREMENT_ID = 'G-GJS9L6Q69G';
 
 const QRG = window.QRG = window.QRG || {};
 QRG.track = function(){};   // no-op unless GA is enabled

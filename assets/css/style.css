@@ -1,0 +1,478 @@
+/* Go QR Code Generator — styles
+ *
+ * Sections: variables / base / header / layout / cards and form rows / inputs / button groups /
+ *           presets / preview / logo upload / small buttons / byte counter / warnings / export / toast / footer
+ */
+
+/* ---------------- variables ---------------- */
+:root{
+  /* Go brand colors: Gopher Blue #00ADD8 / Aqua #00A29C / Fuchsia #CE3262 / Light Blue #5DC9E2
+     (Go brand book 2.1, https://go.dev/brand) */
+  --c1: #00ADD8;          /* card accent, sliders, selected preset */
+  --c2: #00A29C;
+  --c3: #5DC9E2;
+  --c4: #CE3262;
+  --act-bg: #e3f5fa;      /* "Shuffle" button */
+  --act-bg-h: #cdeef6;
+  --act-fg: #00758D;
+  --sel-bg: #effafd;      /* selected preset, drop zone while dragging */
+  --hdr-grad: linear-gradient(90deg, #00ADD8, #00A29C);   /* line under the header: the Go gradient */
+  --overlay: #CE3262;
+
+  --ink: #1f2430;
+  --sub: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f6f7f9;
+  --card: #fff;
+  --header-h: 59px;
+  /* Checkerboard behind transparent images */
+  --checker: linear-gradient(45deg, #eceef1 25%, transparent 25%, transparent 75%, #eceef1 75%);
+}
+
+/* ---------------- base ---------------- */
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--bg);
+}
+/* Fonts per language (the default above suits Latin, Cyrillic and Japanese).
+   :lang(zh) also matches zh-TW, so the zh-TW rule must come after it. */
+html:lang(zh) body{
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html:lang(zh-TW) body{
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+html:lang(ko) body{
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+html:lang(th) body{
+  font-family: -apple-system, BlinkMacSystemFont, "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif;
+}
+html:lang(hi) body{
+  font-family: -apple-system, BlinkMacSystemFont, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+}
+html:lang(ar) body{
+  font-family: -apple-system, BlinkMacSystemFont, "Geeza Pro", "Segoe UI", "Noto Sans Arabic", sans-serif;
+}
+/* Letter spacing breaks up connected scripts (Arabic) and Indic / Thai clusters */
+html:lang(ar) *, html:lang(hi) *, html:lang(th) *{ letter-spacing: normal !important; }
+/* Right-to-left: arrows that mean "from → to" point the other way */
+[dir=rtl] .flip-rtl{ display: inline-block; transform: scaleX(-1); }
+.hidden{ display: none !important; }
+
+/* ---------------- header ---------------- */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--header-h);
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+header::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--hdr-grad);
+}
+header .brand-icon{ height: 30px; width: 30px; flex-shrink: 0; }
+header h1{
+  margin: 0;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hdr-actions{ margin-inline-start: auto; flex-shrink: 0; display: flex; align-items: center; gap: 6px; }
+.hdr-label{ margin-inline-end: 2px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--sub); }
+
+/* Header buttons (language, export, import, reset) */
+.hbtn{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hbtn:hover{ background: #f3f4f6; }
+.hbtn svg{
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hbtn.lang{ margin-inline-end: 8px; }
+.hbtn.lang:focus-within{ border-color: var(--c1); }
+.hbtn.lang select{
+  padding: 0 2px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+.hbtn.danger:hover{ color: #b91c1c; background: #fef2f2; border-color: #fca5a5; }
+
+@media (max-width: 760px){
+  .hbtn span, .hdr-label{ display: none; }   /* icons only */
+  .hbtn{ padding: 7px 9px; }
+  header{ padding: 14px 14px; gap: 8px; }
+  header h1{ font-size: 15px; }
+}
+
+/* ---------------- layout: settings on the left, sticky preview on the right ---------------- */
+main{
+  display: grid;
+  grid-template-columns: minmax(340px, 1fr) minmax(320px, 460px);
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.preview-col{ position: sticky; top: calc(var(--header-h) + 16px); align-self: start; }
+
+@media (max-width: 860px){
+  main{ grid-template-columns: 1fr; }
+  .preview-col{ order: -1; position: static; }   /* preview first on narrow screens */
+}
+
+/* ---------------- cards and form rows ---------------- */
+.card{
+  margin-bottom: 16px;
+  padding: 18px 18px 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.card h2{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--sub);
+}
+.card h2::before{   /* colored square; set per card with style="--c:…" */
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c, var(--c1));
+}
+.row{ display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.row > label:first-child{ width: 118px; flex-shrink: 0; color: #374151; }
+.row .grow{ flex: 1; min-width: 120px; }
+.chk{ display: flex; align-items: center; gap: 6px; cursor: pointer; }
+small.note{ display: block; margin: -4px 0 12px; margin-inline-start: 128px; font-size: 11.5px; color: var(--sub); }
+
+@media (max-width: 520px){
+  .row > label:first-child{ width: 100%; }
+  small.note{ margin-inline-start: 0; }
+}
+
+/* ---------------- inputs ---------------- */
+textarea, input[type=text], input[type=number], select{
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+textarea{ width: 100%; min-height: 64px; resize: vertical; }
+input[type=number]{ width: 84px; }
+input[type=range]{ flex: 1; min-width: 100px; accent-color: var(--c1); }
+input[type=color]{
+  width: 38px;
+  height: 32px;
+  padding: 2px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.val{ min-width: 44px; text-align: end; color: var(--sub); font-variant-numeric: tabular-nums; }   /* slider value */
+.palette{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+/* ---------------- button groups (data-seg) ---------------- */
+.seg{ display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seg button.on{ color: #fff; background: var(--ink); border-color: var(--ink); }
+/* Color chip in the Go logo color buttons */
+.swatch{
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--sw);
+  border: 1px solid rgba(0, 0, 0, .25);
+  border-radius: 50%;
+}
+
+/* Gopher expression buttons: a small drawing each */
+.seg.faces{ display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+.seg.faces button{ justify-content: center; padding: 4px; }
+.seg.faces svg{ width: 34px; height: 43px; }
+.seg.faces button.on{ background: #e8f7fb; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+/* ---------------- presets ---------------- */
+.presets{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.preset{
+  padding: 8px 8px 6px;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #f3f4f6;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.preset:hover{ border-color: #d1d5db; }
+.preset.on{ border-color: var(--c1); background: var(--sel-bg); }
+.preset .thumb{ display: block; aspect-ratio: 1; margin-bottom: 4px; }
+.preset .thumb svg{ display: block; width: 100%; height: 100%; }
+
+/* ---------------- preview ---------------- */
+.stage{   /* checkerboard, so transparent backgrounds are visible */
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: var(--checker), var(--checker) #fff;
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  border-radius: 12px;
+}
+#preview{ width: 100%; max-width: 400px; aspect-ratio: 1; }
+#preview svg{ display: block; width: 100%; height: 100%; }
+.info{ display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 2px 0; font-size: 12px; color: var(--sub); }
+
+/* ---------------- logo upload ---------------- */
+.drop{
+  padding: 14px;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  transition: .15s;
+}
+.drop.over{ border-color: var(--c1); background: var(--sel-bg); }   /* while dragging a file over it */
+.drop .lead{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.drop ul{ margin: 8px 0 0; padding-inline-start: 18px; font-size: 12px; line-height: 1.7; color: var(--sub); }
+.drop .filled{ display: flex; align-items: center; gap: 12px; }
+.drop .filled .thumbbox{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  background: var(--checker), var(--checker) #fff;
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.drop .filled img{ max-width: 64px; max-height: 64px; }
+.drop .filled .meta{ flex: 1; min-width: 0; font-size: 12px; line-height: 1.6; color: var(--sub); }
+.drop .filled .meta b{
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.err{
+  margin-top: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+/* ---------------- small buttons ---------------- */
+.sbtn{   /* logo upload: choose / change / remove */
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  color: inherit;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sbtn.primary{ color: #fff; background: var(--ink); border-color: var(--ink); }
+
+.actbtn{   /* palette "Shuffle" */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: 4px;
+  padding: 6px 12px 6px 10px;
+  padding-inline: 10px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--act-fg);
+  background: var(--act-bg);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.actbtn:hover{ background: var(--act-bg-h); }
+.actbtn:active{ transform: scale(.96); }
+.actbtn svg{
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------------- byte counter (under the content field) ---------------- */
+.bytes{ margin-top: 6px; }
+.bytebar{ height: 6px; overflow: hidden; background: #eef0f3; border-radius: 3px; }
+.bytebar span{ display: block; width: 0; height: 100%; background: var(--c1); transition: width .15s; }
+.bytetext{
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.bytes.mid .bytebar span{ background: #f59e0b; }   /* long content: harder to scan */
+.bytes.mid #byteHint{ color: #b45309; }
+.bytes.over .bytebar span{ background: #dc2626; }  /* too long for a QR code */
+.bytes.over .bytetext{ color: #dc2626; font-weight: 700; }
+
+/* ---------------- warnings ---------------- */
+.warn{
+  margin-top: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9a3412;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+}
+
+/* ---------------- export ---------------- */
+.sizes{ display: flex; flex-wrap: wrap; gap: 6px; }
+.sizes button{
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btns{ display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.btn{
+  flex: 1;
+  min-width: 110px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn.primary{ color: #fff; background: var(--ink); }
+.btn.ghost{ color: var(--ink); background: #f3f4f6; }
+.btn:hover{ filter: brightness(1.1); }
+
+/* ---------------- toast ---------------- */
+.toast{
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 10px 18px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+}
+.toast.show{ opacity: 1; transform: translateX(-50%); }
+
+/* ---------------- footer ---------------- */
+footer{
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4px 24px 32px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--sub);
+  text-align: center;
+}
+footer p{ margin: 0; }

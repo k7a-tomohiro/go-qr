@@ -22,6 +22,7 @@ assets/
       modules.js            Drawing for each dot shape (one function per shape)
       finders.js            The corner finder patterns ("eyes")
       overlay.js            Preview-only guides (logo clear space, quiet zone, …)
+      frame.js              Optional frame with a text ("Scan me") and scan icon around the code (11 styles)
       render.js             Puts the parts together into one SVG (buildSVG)
 
     app/                  The UI
@@ -58,7 +59,7 @@ The files share names under `window.QRG`:
 | `QRG.gophers` | gophers.js |
 | `QRG.logo` | logo.js |
 | `QRG.config` | config.js (`PRESETS` is filled by presets.js) |
-| `QRG.svg` / `QRG.qr` / `QRG.modules` / `QRG.finders` / `QRG.overlay` / `QRG.render` | the files in render/ |
+| `QRG.svg` / `QRG.qr` / `QRG.modules` / `QRG.finders` / `QRG.overlay` / `QRG.frame` / `QRG.render` | the files in render/ |
 | `QRG.app` | created in app/state.js; the other app/ files add functions to it |
 
 Each file uses names from files loaded **before** it. When you add a file, put its `<script>` tag before the files that use it.
@@ -75,6 +76,8 @@ Inside app/, files refer to each other only when a function is called (for examp
 | Change the Go logo guideline checks | `GUIDE` in `assets/js/config.js`, `guideWarnings()` in `assets/js/app/warnings.js` |
 | Change palettes or named colors | `COLORS` / `PALETTES` in `assets/js/config.js` |
 | Change the initial settings | `DEFAULTS` in `assets/js/config.js` |
+| Add or change a frame font | `FONTS` in `assets/js/render/frame.js` (installed fonts only: web fonts cannot be used in PNG / JPEG / WebP exports) and `font.<name>` in `locales/*.js` |
+| Add or change a frame style | `STYLES` in `assets/js/render/frame.js` (the buttons are made from it by `app/main.js`) and `frame.<style>` in `locales/*.js`. For a style that draws the text in the frame color, set `textOnBg` and add the style to the `data-hide` of the text color in `index.html`; for one that never shows the scan icon, set `noIcon` and add it to the `data-hide` of the icon checkbox. Presets never set the frame (its settings are in `KEEP_KEYS`) |
 | Change the UI accent colors | `:root` in `assets/css/style.css` |
 | Change texts | `locales/*.js` (all 19 languages; run `node tools/check.js` afterwards) |
 | Change a warning | `assets/js/app/warnings.js` and `warn.*` in `locales/*.js` |

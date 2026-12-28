@@ -86,6 +86,13 @@ const DEFAULTS = {
   plateColor: '#ffffff',
   logoPad: 1,
   excavate: true,               // remove dots behind the logo
+  // Frame (only when the user picks one; presets never set these)
+  frame: 'none',                // none, or a style in render/frame.js STYLES
+  frameText: '',                // empty = the translated "Scan me" (frame.defaultText)
+  frameColor: C.INK,
+  frameTextColor: '#ffffff',
+  frameIcon: true,              // small scan icon next to the text (some styles never show it)
+  frameFont: 'sans',            // a key of render/frame.js FONTS
   // Export
   exportSize: 1024,
   exportFormat: 'png',          // png / jpeg / webp / svg
@@ -94,7 +101,8 @@ const DEFAULTS = {
 
 /* Settings that presets leave untouched ("Reset" keeps only the content).
    "logo", "logoColor" and "gopherFace" are not listed: presets choose the logo that suits them. */
-const KEEP_KEYS = ['text', 'ecc', 'exportSize', 'exportFormat', 'filename', 'seed', 'showZone'];
+const KEEP_KEYS = ['text', 'ecc', 'exportSize', 'exportFormat', 'filename', 'seed', 'showZone',
+  'frame', 'frameText', 'frameColor', 'frameTextColor', 'frameIcon', 'frameFont'];
 
 /* Go logo guideline values (brand book 2.0 / 2.0.2) used for warnings in app/warnings.js */
 const GUIDE = {

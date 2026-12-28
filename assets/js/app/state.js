@@ -82,5 +82,12 @@ A.getQR = () => {
 };
 
 const logoFor = o => o.logo === 'custom' ? A.customLogo : LOGO.get(o.logo, {color: o.logoColor, face: o.gopherFace});
-A.build = (o, opt) => R.buildSVG(o, Object.assign({logo: logoFor(o), overlayColor: config.overlayColor, t}, opt));
+// Width of a frame text in em, measured with the font the SVG uses (bold)
+const measureCtx = document.createElement('canvas').getContext('2d');
+A.measureText = (text, font) => {
+  measureCtx.font = `700 100px ${font}`;
+  return measureCtx.measureText(text).width / 100;
+};
+A.build = (o, opt) => R.buildSVG(o, Object.assign(
+  {logo: logoFor(o), overlayColor: config.overlayColor, t, measure: A.measureText}, opt));
 })();

@@ -15,6 +15,7 @@ A browser-based QR code generator with the Go logo, the Go gopher and the Go bra
   - Background color, rounded corners and transparency.
 - **Your own logo.** Upload PNG / JPEG / SVG / WebP / GIF, and adjust its size, padding and backing plate.
 - **Scan-safe.** Warnings for low contrast, inverted colors, oversized logos, logos covering the corner patterns, and breaks of the Go logo guidelines.
+- **"Scan me" frames.** 11 frame styles (bands, tag, speech bubble, arrow, phone, ticket, …) with your own text, colors, font and a scan icon. Added only when you choose one.
 - **Export.** PNG / JPEG / WebP / SVG at any size up to 8192 px, or copy to the clipboard.
 - **19 languages,** including right-to-left Arabic. The browser language is chosen automatically; switch from the menu or with `?lang=<code>`.
 - **Private and simple.** Runs entirely in the browser, with no server and no build step. Content and images never leave your device. Settings are saved automatically and can be exported / imported as JSON.

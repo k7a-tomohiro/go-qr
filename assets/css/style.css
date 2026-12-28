@@ -255,6 +255,10 @@ input[type=color]{
 .seg.faces svg{ width: 34px; height: 43px; }
 .seg.faces button.on{ background: #e8f7fb; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 
+/* Frame style buttons: a small drawing above the name */
+.seg.frames button{ flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 76px; font-size: 12px; }
+.seg.frames svg{ width: auto; height: 44px; }
+
 /* ---------------- presets ---------------- */
 .presets{
   display: grid;

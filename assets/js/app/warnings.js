@@ -6,6 +6,7 @@
  * Two groups:
  *   - Readability: dot / background contrast, inverted colors, logo coverage, logo near the finder
  *     patterns, rounded background corners, margin, light dots on a transparent background.
+ *   - Frame text: contrast between the frame text and the color behind it.
  *   - Go logo guidelines (built-in Go logo only): clear space and logo / background contrast.
  *     The values are in config.js GUIDE (Go brand book 2.0 and 2.0.2, https://go.dev/brand).
  */
@@ -55,6 +56,10 @@ A.warnings = res => {
   if (!S.transparent && clipsFinders) w.push(t('warn.bgRadius'));
   if (S.margin < 2) w.push(t('warn.margin'));
   if (S.transparent && fgs.some(c => lum(c) > 0.6)) w.push(t('warn.transparentLight'));
+
+  /* Frame text */
+  const tc = QRG.frame.textColors(S);
+  if (tc && contrast(tc[0], tc[1]) < 3) w.push(t('warn.frameText'));
   return w;
 };
 
